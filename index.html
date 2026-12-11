@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ZLAB — Built for Performance (Phase 01 preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<style>
+/* ===== ZLAB DESIGN TOKENS ===== */
+:root{
+  --ink:#090909; --graphite:#191919; --bone:#F2F0EA; --ash:#A3A3A3; --olive:#747B56;
+  --line:rgb(242 240 234 / .12); --line-strong:rgb(242 240 234 / .28); --scrim:rgb(9 9 9 / .6);
+  --font-display:"Bebas Neue","Oswald","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-tech:"Space Grotesk",ui-monospace,monospace;
+  --site:100rem; --gutter:clamp(1.25rem,.6rem + 2.6vw,3rem);
+  --section:clamp(5rem,3rem + 8vw,10rem); --header:4rem;
+  --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.76,0,.24,1);
+}
+@media (min-width:64rem){:root{--header:5rem}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--bone);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;color-scheme:dark;scroll-behavior:smooth}
+body{min-height:100svh;overflow-x:clip;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--olive);color:var(--bone)}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== TYPE SYSTEM ===== */
+.d-2xl,.d-xl,.d-lg,.d-md{font-family:var(--font-display);text-transform:uppercase;font-weight:400;overflow-wrap:anywhere}
+.d-2xl{font-size:clamp(4rem,2.6rem + 9vw,13rem);line-height:.86;letter-spacing:-.005em}
+.d-xl{font-size:clamp(3rem,2rem + 6vw,8rem);line-height:.88}
+.d-lg{font-size:clamp(2.5rem,1.8rem + 3.5vw,5rem);line-height:.92;letter-spacing:.005em}
+.d-md{font-size:clamp(2rem,1.6rem + 1.6vw,3rem);line-height:.95;letter-spacing:.01em}
+.b-lg{font-size:1.125rem;line-height:1.6}.b{font-size:1rem;line-height:1.6}.b-sm{font-size:.875rem;line-height:1.55}
+.t,.t-lg{font-family:var(--font-tech);font-weight:500;text-transform:uppercase;line-height:1.2}
+.t{font-size:.6875rem;letter-spacing:.16em}.t-lg{font-size:.8125rem;letter-spacing:.14em}
+.ash{color:var(--ash)}
+
+.container{width:100%;max-width:var(--site);margin:0 auto;padding:0 var(--gutter)}
+
+/* ===== HEADER ===== */
+.header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid var(--line);background:rgb(9 9 9 / .85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background-color .5s var(--ease),border-color .5s var(--ease),backdrop-filter .5s var(--ease)}
+.header.over-hero{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header.menu-open{background:var(--ink);backdrop-filter:none}
+.header .scrim{position:absolute;inset:0 0 auto;height:180%;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--scrim),transparent);opacity:0;transition:opacity .5s}
+.header.over-hero .scrim{opacity:1}
+.header .bar{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{display:flex;align-items:center;padding:4px;margin-left:-4px}
+.logo .sym{display:block}.logo .word{display:none}
+.nav-desktop{display:none}
+.nav-desktop ul{display:flex;gap:2.5rem}
+.nav-link{position:relative;display:block;padding:.5rem 0;color:rgb(242 240 234 / .8);transition:color .3s}
+.nav-link:hover,.nav-link[aria-current]{color:var(--bone)}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--bone);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-link[aria-current]::after{transform:scaleX(1);background:var(--olive)}
+.actions{display:flex;align-items:center;gap:.25rem}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;font-size:1.25rem;color:rgb(242 240 234 / .8)}
+.icon-btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.icon-btn.desk{display:none}
+.bag{display:flex;align-items:center;gap:.5rem;height:44px;padding:0 .5rem;color:rgb(242 240 234 / .8);transition:color .3s}
+.bag:hover{color:var(--bone)}
+.toggle{position:relative;width:44px;height:44px;margin-right:-.5rem}
+.toggle span{position:absolute;left:50%;top:50%;width:24px;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
+.toggle span:nth-child(1){transform:translate(-50%,-4px)}
+.toggle span:nth-child(2){transform:translate(-50%,3px)}
+.toggle[aria-expanded=true] span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
+.toggle[aria-expanded=true] span:nth-child(2){transform:translate(-50%,-50%) rotate(-45deg)}
+@media (min-width:64rem){
+  .logo .sym{display:none}.logo .word{display:block}
+  .nav-desktop{display:block}.icon-btn.desk{display:grid}.toggle{display:none}
+  .actions{gap:.5rem}.bag{padding-left:.75rem}
+}
+
+/* ===== MOBILE MENU ===== */
+.menu{position:fixed;inset:0;z-index:40;background:var(--ink);padding-top:var(--header);display:flex;flex-direction:column;overflow-y:auto;
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .5s var(--ease-io),visibility 0s .5s}
+.menu.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .7s var(--ease-io),visibility 0s}
+.menu nav{flex:1;display:flex;flex-direction:column;padding:2.5rem var(--gutter) 2rem}
+.menu .primary li{overflow:hidden}
+.menu .primary a{display:flex;align-items:baseline;gap:1rem;padding:.25rem 0;transform:translateY(110%);transition:transform .8s var(--ease)}
+.menu.open .primary a{transform:none}
+.menu.open .primary li:nth-child(1) a{transition-delay:.35s}
+.menu.open .primary li:nth-child(2) a{transition-delay:.42s}
+.menu.open .primary li:nth-child(3) a{transition-delay:.49s}
+.menu .primary a:active{color:var(--olive)}
+.menu .fade{opacity:0;transition:opacity .5s}
+.menu.open .fade{opacity:1;transition-delay:.6s}
+.menu .secondary{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.menu .secondary ul{display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem}
+.menu .secondary a{display:flex;align-items:center;min-height:44px;color:var(--ash)}
+.menu .foot{margin-top:auto;padding-top:2.5rem;color:var(--ash)}
+@media (min-width:64rem){.menu{display:none}}
+
+/* ===== PAGE ===== */
+main{flex:1}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--graphite)}
+.hero .ph{position:absolute;inset:1.5rem;display:grid;place-items:center;border:1px dashed var(--line-strong);text-align:center;color:var(--ash);padding:0 1.5rem}
+@media (min-width:64rem){.hero .ph{inset:2.5rem}}
+.hero .container{position:relative;padding-bottom:4rem}
+@media (min-width:64rem){.hero .container{padding-bottom:6rem}}
+.section{padding:var(--section) 0}
+.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-24{margin-top:6rem}
+.swatches{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:40rem){.swatches{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:64rem){.swatches{grid-template-columns:repeat(5,1fr)}}
+.swatches li{background:var(--ink)}
+.swatches .chip{aspect-ratio:4/3;border-bottom:1px solid var(--line)}
+.swatches .info{padding:1.25rem}
+.typelist li{display:grid;gap:1rem;padding:2rem 0;border-top:1px solid var(--line)}
+.typelist li:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:64rem){.typelist li{grid-template-columns:3fr 9fr}}
+.cards{display:grid;gap:1.5rem}
+@media (min-width:48rem){.cards{grid-template-columns:1fr 1fr}}
+.chiprow{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.chiprow span{padding:.75rem 1rem}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--line);background:var(--ink)}
+.f-top{display:grid;gap:4rem;padding:var(--section) var(--gutter)}
+@media (min-width:64rem){.f-top{grid-template-columns:5fr 7fr;gap:2rem}}
+.f-cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem 1.5rem}
+@media (min-width:40rem){.f-cols{grid-template-columns:repeat(4,1fr)}}
+.f-cols h2{color:var(--ash)}
+.f-cols ul{margin-top:1.25rem}
+.f-cols a{display:inline-flex;align-items:center;min-height:40px;color:rgb(242 240 234 / .8);transition:color .3s}
+.f-cols a:hover{color:var(--bone)}
+.f-bottom{border-top:1px solid var(--line)}
+.f-bottom .container{display:flex;flex-direction:column;gap:.75rem;padding-top:1.5rem;padding-bottom:1.5rem;color:var(--ash)}
+@media (min-width:40rem){.f-bottom .container{flex-direction:row;justify-content:space-between}}
+
+.preview-note{position:fixed;right:12px;bottom:12px;z-index:60;background:var(--bone);color:var(--ink);padding:.5rem .75rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}
+  .menu{clip-path:none;opacity:0}.menu.open{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- Placeholder logo files — replace with the original ZLAB assets -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ph-word" viewBox="0 0 250 50"><rect x="1" y="1" width="248" height="48" fill="none" stroke="#A3A3A3" stroke-width="1.5" stroke-dasharray="5 4"/><text x="125" y="30" text-anchor="middle" fill="#A3A3A3" font-family="monospace" font-size="11" letter-spacing="2">WORDMARK PLACEHOLDER</text></symbol>
+  <symbol id="ph-sym" viewBox="0 0 50 50"><rect x="1" y="1" width="48" height="48" fill="none" stroke="#A3A3A3" stroke-width="1.5" stroke-dasharray="5 4"/><text x="25" y="29" text-anchor="middle" fill="#A3A3A3" font-family="monospace" font-size="9">LOGO</text></symbol>
+</svg>
+
+<a href="#main" class="sr-only">Skip to content</a>
+
+<header class="header over-hero" id="header">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="container bar">
+    <a href="#" class="logo" aria-label="ZLAB — home">
+      <svg class="sym" width="28" height="28" role="img" aria-label="ZLAB"><use href="#ph-sym"/></svg>
+      <svg class="word" width="110" height="22" role="img" aria-label="ZLAB"><use href="#ph-word"/></svg>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        <li><a class="nav-link t-lg" href="#shop">Shop</a></li>
+        <li><a class="nav-link t-lg" href="#collections">Collections</a></li>
+        <li><a class="nav-link t-lg" href="#about">About</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn desk" aria-disabled="true" title="Search — available after Shopify is connected">
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="sr-only">Search (not available yet)</span>
+      </button>
+      <button class="icon-btn desk" aria-disabled="true" title="Account — available after Shopify is connected">
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="sr-only">Account (not available yet)</span>
+      </button>
+      <a class="bag" href="#cart">
+        <svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 8h15l-1.2 13H5.7L4.5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+        <span class="t-lg" aria-hidden="true">(0)</span><span class="sr-only">Shopping bag, 0 items</span>
+      </a>
+      <button class="toggle" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <ul class="primary">
+      <li><a class="d-xl" href="#shop"><span class="t ash">01</span>Shop</a></li>
+      <li><a class="d-xl" href="#collections"><span class="t ash">02</span>Collections</a></li>
+      <li><a class="d-xl" href="#about"><span class="t ash">03</span>About</a></li>
+    </ul>
+    <div class="secondary fade">
+      <ul class="t-lg">
+        <li><a href="#size-guide">Size Guide</a></li>
+        <li><a href="#shipping-returns">Shipping &amp; Returns</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <p class="foot fade t">Engineered for movement.<br>Built for performance.</p>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="ph t" aria-hidden="true">
+      <p>Placeholder — hero render not supplied yet<br>/public/hero/hero-desktop.webp (1920 × 1080)<br>/public/hero/hero-mobile.webp (1080 × 1440)</p>
+    </div>
+    <div class="container">
+      <p class="t-lg ash">Engineered for movement.</p>
+      <h1 id="hero-heading" class="d-2xl mt-4">Built for<br>performance.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="t ash">Phase 01 — foundation</p>
+      <p class="d-lg mt-6" style="max-width:42rem">Homepage sections arrive in Phase 02.</p>
+      <p class="b-lg ash mt-6" style="max-width:36rem">Scroll to see the header move from transparent to the dark sticky bar. Narrow the window to try the mobile menu.</p>
+
+      <h2 class="t-lg ash mt-24">01 — Colour</h2>
+      <ul class="swatches mt-8">
+        <li><div class="chip" style="background:#090909"></div><div class="info"><p class="d-md">Ink</p><p class="t ash mt-4">#090909</p><p class="b-sm ash mt-4">Primary background — dominant</p></div></li>
+        <li><div class="chip" style="background:#191919"></div><div class="info"><p class="d-md">Graphite</p><p class="t ash mt-4">#191919</p><p class="b-sm ash mt-4">Surfaces and sections</p></div></li>
+        <li><div class="chip" style="background:#F2F0EA"></div><div class="info"><p class="d-md">Bone</p><p class="t ash mt-4">#F2F0EA</p><p class="b-sm ash mt-4">Primary text, key contrast</p></div></li>
+        <li><div class="chip" style="background:#A3A3A3"></div><div class="info"><p class="d-md">Ash</p><p class="t ash mt-4">#A3A3A3</p><p class="b-sm ash mt-4">Secondary text</p></div></li>
+        <li><div class="chip" style="background:#747B56"></div><div class="info"><p class="d-md">Olive</p><p class="t ash mt-4">#747B56</p><p class="b-sm ash mt-4">Accent — sparingly, never small text</p></div></li>
+      </ul>
+
+      <h2 class="t-lg ash mt-24">02 — Typography</h2>
+      <ul class="typelist mt-8">
+        <li><p class="t ash">Display 2XL · Bebas Neue · hero</p><p class="d-2xl">Built for performance.</p></li>
+        <li><p class="t ash">Display XL · section headlines</p><p class="d-xl">Designed to outperform.</p></li>
+        <li><p class="t ash">Display LG · sub-sections</p><p class="d-lg">Latest drop</p></li>
+        <li><p class="t ash">Display MD · cards</p><p class="d-md">Compression</p></li>
+        <li><p class="t ash">Body LG · Inter · lead copy</p><p class="b-lg">Body copy for brand storytelling and product descriptions.</p></li>
+        <li><p class="t ash">Body SM · Inter · UI text</p><p class="b-sm">Body copy for brand storytelling and product descriptions.</p></li>
+        <li><p class="t ash">Tech LG · Space Grotesk · nav, buttons</p><p class="t-lg">Explore Drop 01</p></li>
+        <li><p class="t ash">Tech · Space Grotesk · metadata</p><p class="t">Fabric / Fit / Construction</p></li>
+      </ul>
+
+      <h2 class="t-lg ash mt-24">03 — Surfaces &amp; accent</h2>
+      <div class="cards mt-8">
+        <div style="background:var(--graphite);padding:2rem"><p class="t ash">Graphite surface</p><p class="d-md mt-4">Technical fabric story</p><p class="b-sm ash mt-4">Sections and cards sit on graphite against the ink page.</p></div>
+        <div style="border:1px solid var(--line);padding:2rem"><p class="t ash">Accent usage</p>
+          <div class="chiprow t-lg">
+            <span style="border:1px solid var(--olive)">Selected size</span>
+            <span style="border:1px solid var(--line);color:var(--ash)">Size</span>
+            <span style="background:var(--bone);color:var(--ink);padding:.75rem 1.25rem">Primary CTA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container f-top" style="padding-left:var(--gutter);padding-right:var(--gutter)">
+    <div>
+      <a href="#" aria-label="ZLAB — home"><svg width="160" height="32" role="img" aria-label="ZLAB"><use href="#ph-word"/></svg></a>
+      <p class="d-lg" style="margin-top:2.5rem">Engineered for movement.<br><span class="ash">Built for performance.</span></p>
+    </div>
+    <nav class="f-cols" aria-label="Footer">
+      <div><h2 class="t">Shop</h2><ul class="b-sm"><li><a href="#shop">Shop All</a></li><li><a href="#collections">Collections</a></li><li><a href="#size-guide">Size Guide</a></li></ul></div>
+      <div><h2 class="t">ZLAB</h2><ul class="b-sm"><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h2 class="t">Help</h2><ul class="b-sm"><li><a href="#shipping">Shipping</a></li><li><a href="#returns">Returns</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h2 class="t">Legal</h2><ul class="b-sm"><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms &amp; Conditions</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="f-bottom"><div class="container t"><p>© <span id="year">2026</span> ZLAB. All rights reserved.</p><p>Performance apparel — Egypt</p></div></div>
+</footer>
+
+<p class="preview-note t" aria-hidden="true">Phase 01 preview</p>
+
+<script>
+(() => {
+  const header = document.getElementById("header");
+  const toggle = document.getElementById("toggle");
+  const menu = document.getElementById("menu");
+  const mq = window.matchMedia("(min-width: 64rem)");
+  let open = false, lastFocus = null;
+
+  const sync = () => {
+    header.classList.toggle("over-hero", window.scrollY <= 24 && !open);
+    header.classList.toggle("menu-open", open);
+  };
+
+  const setOpen = (v) => {
+    open = v;
+    menu.classList.toggle("open", v);
+    menu.setAttribute("aria-hidden", String(!v));
+    toggle.setAttribute("aria-expanded", String(v));
+    toggle.setAttribute("aria-label", v ? "Close menu" : "Open menu");
+    document.documentElement.style.overflow = v ? "hidden" : "";
+    if (v) { lastFocus = document.activeElement; setTimeout(() => menu.querySelector("a")?.focus(), 50); }
+    else (lastFocus || toggle).focus();
+    sync();
+  };
+
+  toggle.addEventListener("click", () => setOpen(!open));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (!open) return;
+    if (e.key === "Escape") return setOpen(false);
+    if (e.key !== "Tab") return;
+    const items = [toggle, ...menu.querySelectorAll("a")];
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  mq.addEventListener("change", (e) => { if (e.matches && open) setOpen(false); });
+  window.addEventListener("scroll", sync, { passive: true });
+  document.getElementById("year").textContent = new Date().getFullYear();
+  sync();
+})();
+</script>
+</body>
+</html>
